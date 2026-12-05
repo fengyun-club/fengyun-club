@@ -146,6 +146,23 @@ npm run build      # 产物在 frontend/dist
 
 ---
 
+## 怎么参与开发
+
+仓库公开，不用申请权限：**Fork → 建分支 → 推送 → 提 PR**。完整流程与提交规范见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+```bash
+git clone https://github.com/mingruiliao77-design/fengyun-club.git
+cd fengyun-club
+git switch -c feat/你的功能
+# 改完
+git commit -m "feat: 说明"
+git push origin feat/你的功能
+```
+
+然后在 GitHub 上点 Compare & pull request，按模板填三行说明即可。`main` 分支有保护，只能通过 PR 合并。
+
+---
+
 ## 五、环境变量（.env.example）
 
 | 变量 | 说明 |

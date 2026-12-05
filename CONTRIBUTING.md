@@ -96,35 +96,45 @@ refactor: 抽出图片上传校验
 
 ---
 
-## 七、发布
+## 八、怎么参与（无需申请权限）
+
+仓库是公开的，**不用等管理员加你**。任何人按下面三步就能贡献代码，改动只在你自己的副本里，不会碰到官方仓库。
+
+```bash
+# 1. 先把官方仓库复制到自己账号下（GitHub 网页点右上角 Fork 也行）
+git clone https://github.com/mingruiliao77-design/fengyun-club.git
+cd fengyun-club
+
+# 2. 建自己的分支，改完推到你 fork 出来的仓库
+git switch -c feat/gear-stocktake
+# …改代码…
+git add -A
+git commit -m "feat: 装备盘点支持导出差异表"
+git push origin feat/gear-stocktake
+
+# 3. 到 GitHub 上点 Compare & pull request，把改动提回官方仓库
+```
+
+提 PR 之后由维护者评审合并。你也可以随时 `git remote add upstream https://github.com/mingruiliao77-design/fengyun-club.git`，用 `git fetch upstream` 跟上官方最新代码。
+
+需要长期维护、想直接开分支的同学，再找社长要 write 权限即可；fork 路线对一次性的小改动完全够用。
+
+---
+
+## 九、发布
 
 打 tag 与 `main` 同步，格式 `v1.2.0`。部署机拉 `main` 后按 README 的"生产部署"执行，先 `migrate` 再重启服务，出问题回退到上一个 tag。
 
 ---
 
-## 八、首次上传到 GitHub
+## 十、仓库地址
 
-本机目前**没有安装 git**，两条路选一条。
+官方仓库：<https://github.com/mingruiliao77-design/fengyun-club>（公开）
 
-### 路线 A：装了 git（推荐，后续协作都靠它）
+本机已装好 git，推送走配置好的代理即可，无需再设置。若换一台机器，装完 git 后执行：
 
 ```powershell
-winget install --id Git.Git -e
-# 装完重开终端
-cd fengyun-club
-git init -b main
-git add .
-git commit -m "chore: 初始化峰云社社务管理系统"
-git remote add origin https://github.com/<你的账号>/fengyun-club.git
-git push -u origin main
+git config --global http.https://github.com.proxy http://127.0.0.1:7897
 ```
 
-推之前先 `git status` 确认没有 `.env`、`db.sqlite3`、`media/`、`node_modules`。
-
-### 路线 B：不装 git，用网页上传
-
-GitHub 仓库页 → Add file → Upload files → 把 `backend`、`frontend/src`、`deploy`、`.env.example`、`.gitignore`、`README.md` 拖进去。
-
-注意：网页上传会漏掉以 `.` 开头的文件，`.env.example`、`.gitignore` 要单独确认是否上传成功；也不要拖 `node_modules` 和 `dist`，体积会爆。
-
-后续多人协作还是得装 git，路线 B 只适合先占个仓库。
+网络不通时先确认本机代理软件已启动，端口按实际修改。
