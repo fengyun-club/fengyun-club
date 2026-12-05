@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>中国农业大学峰云社 · 社务管理系统</title>
+<link rel="icon" href="showcase/logo.png" />
+<style>
+  :root{
+    --green:#00873C; --green-dark:#00622b; --ink:#17221c; --muted:#5c6b62;
+    --line:#dfe7e1; --bg:#f7faf8;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink); background:var(--bg); line-height:1.75;
+  }
+  a{color:var(--green); text-decoration:none}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 22px}
+
+  /* hero：等高线纹理 */
+  header{
+    position:relative; overflow:hidden; color:#fff; padding:76px 0 64px;
+    background:linear-gradient(150deg,#00592a,#00873C 62%,#3aa35f);
+  }
+  header svg.topography{position:absolute; inset:0; width:100%; height:100%; opacity:.28; pointer-events:none}
+  header .wrap{position:relative; display:flex; gap:26px; align-items:center; flex-wrap:wrap}
+  header img{width:76px; height:auto; filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))}
+  header h1{margin:0; font-size:30px; letter-spacing:.5px}
+  header p.sub{margin:6px 0 0; font-size:15px; opacity:.9}
+  .badges{margin-top:14px; display:flex; gap:8px; flex-wrap:wrap}
+  .badge{
+    font-size:12.5px; padding:3px 10px; border-radius:999px;
+    background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.28);
+  }
+
+  section{padding:52px 0}
+  h2{font-size:21px; margin:0 0 6px; letter-spacing:.3px}
+  h2::before{content:""; display:inline-block; width:5px; height:16px; background:var(--green);
+    border-radius:2px; margin-right:10px; vertical-align:-2px}
+  .lead{color:var(--muted); margin:0 0 26px; font-size:14.5px}
+
+  .grid{display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .card{
+    background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px 18px 16px;
+  }
+  .card h3{margin:0 0 6px; font-size:15.5px}
+  .card p{margin:0; font-size:13.6px; color:var(--muted)}
+  .card .n{font-size:12px; color:var(--green); font-weight:700; letter-spacing:1px}
+
+  .shots{display:grid; gap:18px; grid-template-columns:2fr 1fr}
+  figure{margin:0; background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden}
+  figure img{display:block; width:100%; height:auto}
+  figcaption{font-size:12.5px; color:var(--muted); padding:8px 12px; border-top:1px solid var(--line)}
+
+  .stack{display:flex; flex-wrap:wrap; gap:10px}
+  .chip{
+    font-size:13px; background:#fff; border:1px solid var(--line); border-radius:8px;
+    padding:6px 12px; color:#33463b;
+  }
+  .chip b{color:var(--green)}
+
+  ol.steps{margin:0; padding-left:20px; font-size:14.2px; color:#33463b}
+  ol.steps li{margin:8px 0}
+  pre{
+    background:#0f1a14; color:#d7e6dc; border-radius:10px; padding:14px 16px; overflow:auto;
+    font-size:12.8px; line-height:1.7;
+  }
+  .note{
+    background:#fff; border:1px solid var(--line); border-left:4px solid var(--green);
+    border-radius:10px; padding:14px 16px; font-size:13.4px; color:#33463b;
+  }
+  footer{
+    background:#0f1a14; color:#9fb3a6; font-size:12.6px; padding:26px 0;
+  }
+  footer a{color:#7fd7a2}
+  @media (max-width:760px){
+    .shots{grid-template-columns:1fr}
+    header{padding:56px 0 46px}
+    header h1{font-size:24px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <svg class="topography" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" stroke="#ffffff" stroke-width="1.2">
+      <path d="M-40 320 Q 180 200 360 268 T 760 210 T 1240 300"/>
+      <path d="M-40 350 Q 200 236 380 300 T 780 244 T 1240 332"/>
+      <path d="M-40 382 Q 220 272 400 332 T 800 278 T 1240 366"/>
+      <path d="M-40 262 Q 160 140 340 208 T 740 150 T 1240 240"/>
+      <path d="M-40 204 Q 140 84 320 148 T 720 92 T 1240 180"/>
+      <path d="M-40 148 Q 120 30 300 92 T 700 38 T 1240 122"/>
+      <path d="M-40 96 Q 100 -14 280 44 T 680 -8 T 1240 70"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <img src="showcase/logo.png" alt="中国农业大学校徽" />
+    <div>
+      <h1>峰云社 · 社务管理系统</h1>
+      <p class="sub">中国农业大学学生社团峰云社（户外）——活动、线路、装备、训练与社庆的一站式管理</p>
+      <div class="badges">
+        <span class="badge">Django 5.2</span>
+        <span class="badge">React 18</span>
+        <span class="badge">Ant Design 5</span>
+        <span class="badge">PostgreSQL / SQLite</span>
+        <span class="badge">多终端自适应</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>它解决什么问题</h2>
+    <p class="lead">社团活动靠微信群接龙、装备靠纸本登记、训练靠口头统计的老办法，换一任负责人就断档。这套系统把这些流程收进一个站点。</p>
+    <div class="grid">
+      <div class="card"><div class="n">01</div><h3>活动与报名</h3><p>发布活动、名额与候补队列、报名审核、出发提醒、活动后归档，全程留痕。</p></div>
+      <div class="card"><div class="n">02</div><h3>线路库</h3><p>里程、爬升、难度、下撤点结构化记录，同一条线走过几次、谁带的队都能查。</p></div>
+      <div class="card"><div class="n">03</div><h3>装备借还</h3><p>台账 + 借出 + 归还 + 超期提醒，谁借了哪顶帐篷、什么时候该还，一目了然。</p></div>
+      <div class="card"><div class="n">04</div><h3>训练打卡</h3><p>冬训出勤、里程与爬升累计，按人按周统计，换届不用重新问一遍。</p></div>
+      <div class="card"><div class="n">05</div><h3>社员与权限</h3><p>管理员 / 干事 / 普通社员分级，登录带图形验证码，敏感操作按角色收口。</p></div>
+      <div class="card"><div class="n">06</div><h3>内容与社庆</h3><p>新闻、相册、社庆专题统一发布，稿件走作者—审核—上线的简单流程。</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <h2>界面一览</h2>
+    <p class="lead">桌面端与手机端同一套代码，主题色沿用农大绿 #00873C。</p>
+    <div class="shots">
+      <figure>
+        <img src="showcase/home-desktop.png" alt="首页桌面端" loading="lazy" />
+        <figcaption>首页：下一场活动、报名入口、近期动态</figcaption>
+      </figure>
+      <figure>
+        <img src="showcase/home-mobile.png" alt="首页手机端" loading="lazy" />
+        <figcaption>手机端：单手可完成报名与签到</figcaption>
+      </figure>
+    </div>
+    <figure style="margin-top:18px">
+      <img src="showcase/admin-articles.png" alt="内容管理后台" loading="lazy" />
+      <figcaption>管理端：内容审核与发布（自研后台，未使用 Django Admin）</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>技术实现</h2>
+    <p class="lead">前后端分离，一套仓库两套代码，部署文件随代码走。</p>
+    <div class="stack">
+      <span class="chip"><b>后端</b> Django 5.2 + DRF，JWT 鉴权</span>
+      <span class="chip"><b>前端</b> React 18 + Vite + Ant Design 5</span>
+      <span class="chip"><b>数据库</b> PostgreSQL（生产）/ SQLite（开发）</span>
+      <span class="chip"><b>鉴权</b> 图形验证码 + 角色权限</span>
+      <span class="chip"><b>导出</b> Excel 报表（按条件筛选后导出）</span>
+      <span class="chip"><b>部署</b> Nginx + systemd + .env.example</span>
+      <span class="chip"><b>测试</b> 后端 38 个用例</span>
+    </div>
+    <div class="note" style="margin-top:18px">
+      后台管理界面为自研页面，未启用 Django 自带的 admin 模块，方便按社团业务定制。
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <h2>怎么参与开发</h2>
+    <p class="lead">仓库公开，不需要管理员逐个加人。改完提 PR，由维护者合并。</p>
+    <ol class="steps">
+      <li>打开仓库 <a href="https://github.com/fengyun-club/fengyun-club" target="_blank" rel="noopener">github.com/fengyun-club/fengyun-club</a>，点右上角 <b>Fork</b>。</li>
+      <li>把自己的副本克隆下来，新建分支再改：</li>
+    </ol>
+    <pre>git clone https://github.com/&lt;你的用户名&gt;/fengyun-club.git
+cd fengyun-club
+git switch -c feat/你的功能
+# 改完
+git add -A &amp;&amp; git commit -m "feat: 一句话说明"
+git push origin feat/你的功能</pre>
+    <ol class="steps" start="3">
+      <li>回到 GitHub 点 <b>Compare &amp; pull request</b>，说明改了什么、怎么验证，提交即可。</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0 0 8px">中国农业大学峰云社 · 社务管理系统 ｜ 仅用于社团内部办公，非学校官方系统</p>
+    <p style="margin:0">素材与使用范围见 <a href="https://github.com/fengyun-club/fengyun-club/blob/main/NOTICE.md" target="_blank" rel="noopener">NOTICE.md</a>　·　校徽等标识版权归中国农业大学所有</p>
+  </div>
+</footer>
+
+</body>
+</html>
