@@ -4,7 +4,7 @@ import re
 import subprocess
 from pathlib import Path
 
-ROOT = Path(r"C:\Users\zz\Doubao\chats\2026-12-05\new-chat-1\fengyun-club")
+ROOT = Path(__file__).resolve().parents[1]  # 仓库根目录
 
 files = subprocess.run(
     ["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8"
