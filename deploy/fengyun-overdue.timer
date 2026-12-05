@@ -1,0 +1,12 @@
+[Unit]
+Description=Run fengyun overdue gear scan daily at 09:00
+Requires=fengyun-overdue.service
+
+[Timer]
+OnCalendar=*-*-* 09:00:00
+Persistent=true
+RandomizedDelaySec=300
+Unit=fengyun-overdue.service
+
+[Install]
+WantedBy=timers.target

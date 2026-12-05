@@ -1,0 +1,46 @@
+# 峰云社后端服务
+# 放置路径：/etc/systemd/system/fengyun.service
+# 启用：sudo systemctl daemon-reload && sudo systemctl enable --now fengyun
+
+[Unit]
+Description=Fengyun Club MIS (Django + Gunicorn)
+After=network.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/srv/fengyun/backend
+
+# 虚拟环境中的 gunicorn
+ExecStart=/srv/fengyun/.venv/bin/gunicorn fengyun.wsgi:application \
+    --bind 127.0.0.1:8000 \
+    --workers 3 \
+    --threads 2 \
+    --worker-class gthread \
+    --timeout 60 \
+    --access-logfile /var/log/fengyun/access.log \
+    --error-logfile /var/log/fengyun/error.log
+
+ExecReload=/bin/kill -s HUP $MAINPID
+Restart=always
+RestartSec=5
+
+# 环境变量文件（需包含 DJANGO_SECRET_KEY、DB_* 等）
+EnvironmentFile=/srv/fengyun/.env
+Environment="DJANGO_SETTINGS_MODULE=fengyun.settings"
+Environment="PYTHONUNBUFFERED=1"
+
+# 安全加固
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/srv/fengyun/backend/media /srv/fengyun/backend/staticfiles /var/log/fengyun
+
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,13 @@
+[Unit]
+Description=Fengyun Club overdue gear scan
+After=network.target
+
+[Service]
+Type=oneshot
+User=www-data
+Group=www-data
+WorkingDirectory=/srv/fengyun/backend
+EnvironmentFile=/srv/fengyun/.env
+ExecStart=/srv/fengyun/.venv/bin/python manage.py check_overdue
+StandardOutput=append:/var/log/fengyun/overdue.log
+StandardError=append:/var/log/fengyun/overdue.log
