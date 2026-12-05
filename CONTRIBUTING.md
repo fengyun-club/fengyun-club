@@ -102,7 +102,7 @@ refactor: 抽出图片上传校验
 
 ```bash
 # 1. 先把官方仓库复制到自己账号下（GitHub 网页点右上角 Fork 也行）
-git clone https://github.com/mingruiliao77-design/fengyun-club.git
+git clone https://github.com/fengyun-club/fengyun-club.git
 cd fengyun-club
 
 # 2. 建自己的分支，改完推到你 fork 出来的仓库
@@ -115,9 +115,11 @@ git push origin feat/gear-stocktake
 # 3. 到 GitHub 上点 Compare & pull request，把改动提回官方仓库
 ```
 
-提 PR 之后由维护者评审合并。你也可以随时 `git remote add upstream https://github.com/mingruiliao77-design/fengyun-club.git`，用 `git fetch upstream` 跟上官方最新代码。
+提 PR 之后由维护者评审合并。你也可以随时 `git remote add upstream https://github.com/fengyun-club/fengyun-club.git`，用 `git fetch upstream` 跟上官方最新代码。
 
 需要长期维护、想直接开分支的同学，再找社长要 write 权限即可；fork 路线对一次性的小改动完全够用。
+
+**发起协作时只需把仓库链接发到群里**：<https://github.com/fengyun-club/fengyun-club>。对方点开、Fork、改、提 PR 即可，不需要社长逐个邀请（GitHub 的私有仓库没有"邀请链接"这种东西，公开仓库才是真正的零审批）。
 
 ---
 
@@ -129,7 +131,7 @@ git push origin feat/gear-stocktake
 
 ## 十、仓库地址
 
-官方仓库：<https://github.com/mingruiliao77-design/fengyun-club>（公开）
+官方仓库：<https://github.com/fengyun-club/fengyun-club>（公开）
 
 本机已装好 git，推送走配置好的代理即可，无需再设置。若换一台机器，装完 git 后执行：
 

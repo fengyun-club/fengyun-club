@@ -154,7 +154,7 @@ npm run build      # 产物在 frontend/dist
 仓库公开，不用申请权限：**Fork → 建分支 → 推送 → 提 PR**。完整流程与提交规范见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ```bash
-git clone https://github.com/mingruiliao77-design/fengyun-club.git
+git clone https://github.com/fengyun-club/fengyun-club.git
 cd fengyun-club
 git switch -c feat/你的功能
 # 改完
