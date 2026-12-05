@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     "activities",
     "gear",
     "content",
+    "modules",
 ]
 
 MIDDLEWARE = [

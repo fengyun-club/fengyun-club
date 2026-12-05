@@ -570,6 +570,151 @@ a {
   padding: 22px;
 }
 
+/* ---------- 部门工作台 ---------- */
+.fy-wb-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: linear-gradient(120deg, #00592a, #00873c 70%, #2f9d5c);
+  color: #fff;
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin-bottom: 18px;
+}
+.fy-wb-hello {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.fy-wb-sub {
+  font-size: 13px;
+  opacity: 0.88;
+  margin-top: 6px;
+}
+
+.fy-wb-dept .ant-card-head-title {
+  font-size: 15.5px;
+}
+
+.fy-module-card {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  border: 1px solid var(--fy-border);
+  border-radius: 12px;
+  padding: 14px 15px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  height: 100%;
+}
+.fy-module-card:hover {
+  border-color: var(--fy-green);
+  box-shadow: 0 6px 18px rgba(0, 135, 60, 0.12);
+  transform: translateY(-1px);
+}
+.fy-module-card.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.62;
+}
+.fy-module-card.is-disabled:hover {
+  border-color: var(--fy-border);
+  box-shadow: none;
+  transform: none;
+}
+.fy-module-icon {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border-radius: 10px;
+  background: var(--fy-green-light);
+  color: var(--fy-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+}
+.fy-module-name {
+  font-weight: 600;
+  font-size: 14.5px;
+  color: var(--fy-text);
+}
+.fy-module-desc {
+  font-size: 12.5px;
+  color: var(--fy-muted);
+  margin-top: 4px;
+  line-height: 1.55;
+}
+.fy-module-tip {
+  font-size: 12px;
+  color: #c58a12;
+  margin-top: 6px;
+}
+
+/* ---------- 模块市场 ---------- */
+.fy-market-card {
+  border: 1px solid var(--fy-border);
+  border-radius: 12px;
+  padding: 15px 16px;
+  background: #fff;
+  height: 100%;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.fy-market-card.is-on {
+  border-color: var(--fy-green);
+  box-shadow: inset 3px 0 0 var(--fy-green);
+}
+.fy-market-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.fy-market-name {
+  font-weight: 700;
+  font-size: 14.5px;
+}
+.fy-market-desc {
+  font-size: 12.5px;
+  color: var(--fy-muted);
+  margin-top: 8px;
+  line-height: 1.6;
+  min-height: 40px;
+}
+
+/* ---------- 自建表看板 ---------- */
+.fy-board-col {
+  background: #f2f7f3;
+  border: 1px solid var(--fy-border);
+  border-radius: 12px;
+  padding: 12px;
+  min-height: 160px;
+}
+.fy-board-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.fy-board-card {
+  background: #fff;
+  border: 1px solid var(--fy-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+.fy-board-card:hover {
+  border-color: var(--fy-green);
+}
+
+.fy-muted {
+  color: var(--fy-muted);
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .fy-stat-strip {
