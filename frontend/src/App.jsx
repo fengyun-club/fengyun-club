@@ -19,6 +19,9 @@ import ActivitiesAdmin from "./admin/ActivitiesAdmin.jsx";
 import GearAdmin from "./admin/GearAdmin.jsx";
 import ArticlesAdmin from "./admin/ArticlesAdmin.jsx";
 import ApplicationsAdmin from "./admin/ApplicationsAdmin.jsx";
+import Workbench from "./admin/Workbench.jsx";
+import Departments from "./admin/Departments.jsx";
+import Records from "./admin/Records.jsx";
 import { useAuth } from "./context/AuthContext.jsx";
 
 function RequireAuth({ children, role }) {
@@ -75,7 +78,11 @@ export default function App() {
           </RequireAuth>
         }
       >
-        <Route index element={<Dashboard />} />
+        <Route index element={<Workbench />} />
+        <Route path="dashboard" element={<Dashboard />} />
+        <Route path="departments" element={<Departments />} />
+        <Route path="records" element={<Records />} />
+        <Route path="records/:schemaId" element={<Records />} />
         <Route path="members" element={<Members />} />
         <Route path="activities" element={<ActivitiesAdmin />} />
         <Route path="gear" element={<GearAdmin />} />

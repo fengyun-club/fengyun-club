@@ -2,15 +2,18 @@ import { useState } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { Avatar, Button, Layout, Menu, Space } from "antd";
 import {
-  AppstoreOutlined, FileTextOutlined, HomeOutlined, LogoutOutlined,
-  SettingOutlined, TeamOutlined, ToolOutlined, UserAddOutlined,
+  AppstoreOutlined, ApartmentOutlined, DashboardOutlined, FileTextOutlined,
+  HomeOutlined, LogoutOutlined, SettingOutlined, TeamOutlined, ToolOutlined,
+  UserAddOutlined,
 } from "@ant-design/icons";
 import { useAuth } from "../context/AuthContext.jsx";
 
 const { Sider, Header, Content } = Layout;
 
 const MENU = [
-  { key: "/admin", icon: <AppstoreOutlined />, label: "数据看板" },
+  { key: "/admin", icon: <AppstoreOutlined />, label: "部门工作台" },
+  { key: "/admin/departments", icon: <ApartmentOutlined />, label: "部门与模块" },
+  { key: "/admin/dashboard", icon: <DashboardOutlined />, label: "数据看板" },
   { key: "/admin/activities", icon: <SettingOutlined />, label: "活动管理" },
   { key: "/admin/gear", icon: <ToolOutlined />, label: "装备管理" },
   { key: "/admin/members", icon: <TeamOutlined />, label: "社员管理" },

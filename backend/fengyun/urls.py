@@ -11,6 +11,7 @@ urlpatterns = [
     path("api/", include("activities.urls")),
     path("api/", include("gear.urls")),
     path("api/", include("content.urls")),
+    path("api/", include("modules.urls")),
 ]
 
 if settings.DEBUG:
